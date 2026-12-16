@@ -1,3 +1,5 @@
 asgiref==3.13.0
 django==6.1.4
+django-tailwind[cookiecutter]==4.6.0
+pillow==13.0.0
 sqlparse==0.6.1
