@@ -1,4 +1,6 @@
+/* Fallback colours shown before the Tailwind bundle loads.
+   The full Stark HUD theme lives in theme/static_src/src/styles.css. */
 body{
-    background-color: #071341;
-    color: #ffffff;
+    background-color: #05060a;
+    color: #e2e8f0;
 }

@@ -3,6 +3,81 @@
 {% block title %} About Us {% endblock %}
 
 {% block content %}
-    <h1>About Us</h1>
-    <p>Welcome to our website!</p>
+    {# ---------- Intro ---------- #}
+    <section class="mx-auto grid max-w-7xl items-center gap-14 px-4 pt-16 sm:px-6 lg:grid-cols-5 lg:pt-24">
+        <div class="reveal lg:col-span-3">
+            <p class="hud-label mb-4 flex items-center gap-3">
+                <span class="h-px w-10 bg-gradient-to-r from-transparent to-arc"></span>
+                Dossier // 001
+            </p>
+            <h1 class="font-display text-metal text-4xl font-black sm:text-6xl">About Us</h1>
+            <p class="mt-6 text-2xl font-medium text-white">Welcome to our website!</p>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-400">
+                We build at the meeting point of engineering, design and imagination. This project celebrates
+                the suits, the science and the relentless iteration behind every new Mark.
+            </p>
+        </div>
+
+        <div class="reveal lg:col-span-2" style="--delay:150ms">
+            <div class="tilt glass hud-frame relative overflow-hidden rounded-2xl p-8" data-tilt-max="7">
+                <div class="tilt-glare pointer-events-none absolute inset-0"></div>
+                <p class="hud-label mb-6">// Diagnostics</p>
+                <ul class="tilt-pop space-y-5">
+                    <li>
+                        <div class="mb-2 flex justify-between text-sm"><span class="text-slate-400">Innovation</span><span class="font-display text-arc">98%</span></div>
+                        <div class="h-1.5 overflow-hidden rounded-full bg-white/5"><div class="h-full w-[98%] rounded-full bg-gradient-to-r from-arc-deep to-arc shadow-[0_0_10px_#6ee7ff]"></div></div>
+                    </li>
+                    <li>
+                        <div class="mb-2 flex justify-between text-sm"><span class="text-slate-400">Craftsmanship</span><span class="font-display text-gold">94%</span></div>
+                        <div class="h-1.5 overflow-hidden rounded-full bg-white/5"><div class="h-full w-[94%] rounded-full bg-gradient-to-r from-gold to-gold-soft shadow-[0_0_10px_#f2b544]"></div></div>
+                    </li>
+                    <li>
+                        <div class="mb-2 flex justify-between text-sm"><span class="text-slate-400">Firepower</span><span class="font-display text-hotrod">91%</span></div>
+                        <div class="h-1.5 overflow-hidden rounded-full bg-white/5"><div class="h-full w-[91%] rounded-full bg-gradient-to-r from-crimson to-hotrod shadow-[0_0_10px_#c8102e]"></div></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {# ---------- Values ---------- #}
+    <section class="mx-auto mt-24 max-w-7xl px-4 sm:px-6">
+        <div class="reveal mb-10">
+            <p class="hud-label mb-3">// Protocols</p>
+            <h2 class="font-display text-metal text-3xl font-bold">What drives us</h2>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="reveal glass hud-frame rounded-2xl p-6 transition duration-300 hover:-translate-y-1" style="--delay:0ms">
+                <p class="font-display mb-4 text-3xl font-black text-hotrod/80">01</p>
+                <h3 class="font-display mb-2 font-bold text-white">Iterate</h3>
+                <p class="text-slate-400">Every Mark learns from the one before it. Build it, test it, then build it better.</p>
+            </div>
+            <div class="reveal glass hud-frame rounded-2xl p-6 transition duration-300 hover:-translate-y-1" style="--delay:100ms">
+                <p class="font-display mb-4 text-3xl font-black text-gold/80">02</p>
+                <h3 class="font-display mb-2 font-bold text-white">Engineer</h3>
+                <p class="text-slate-400">Precision down to the last rivet, because a good design only matters if it holds up.</p>
+            </div>
+            <div class="reveal glass hud-frame rounded-2xl p-6 transition duration-300 hover:-translate-y-1" style="--delay:200ms">
+                <p class="font-display mb-4 text-3xl font-black text-arc/80">03</p>
+                <h3 class="font-display mb-2 font-bold text-white">Protect</h3>
+                <p class="text-slate-400">Technology is a responsibility. We build to shield, not to show off.</p>
+            </div>
+            <div class="reveal glass hud-frame rounded-2xl p-6 transition duration-300 hover:-translate-y-1" style="--delay:300ms">
+                <p class="font-display mb-4 text-3xl font-black text-white/70">04</p>
+                <h3 class="font-display mb-2 font-bold text-white">Inspire</h3>
+                <p class="text-slate-400">The best invention is the one that makes someone else want to build.</p>
+            </div>
+        </div>
+    </section>
+
+    {# ---------- CTA ---------- #}
+    <section class="reveal mx-auto mt-24 max-w-7xl px-4 sm:px-6">
+        <div class="glass hud-frame flex flex-col items-center justify-between gap-6 rounded-3xl px-8 py-10 text-center md:flex-row md:text-left">
+            <div>
+                <h2 class="font-display text-2xl font-bold text-white">See the work for yourself</h2>
+                <p class="mt-2 text-slate-400">Every suit, catalogued and ready for inspection.</p>
+            </div>
+            <a href="{% url 'all_suits' %}" class="btn-stark shrink-0">Open the armory</a>
+        </div>
+    </section>
 {% endblock %}

@@ -1,19 +1,157 @@
 {% load static tailwind_tags %}
-{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+    <meta name="theme-color" content="#05060a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
     {% tailwind_css %}
+    <script>document.documentElement.classList.remove('no-js');</script>
     <title>
         {% block title %} Default Title {% endblock %}
     </title>
 </head>
-<body>
-    <nav>This is our nav bar</nav>
+<body class="relative min-h-screen overflow-x-hidden font-sans text-slate-200 antialiased">
 
-    {% block content %}{% endblock %}
+    {# ---------- Ambient cinematic background ---------- #}
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#1a0a10_0%,_#05060a_55%)]"></div>
+        <div class="hud-grid absolute inset-0 animate-grid-pan"></div>
+        <div class="parallax-1 absolute -top-40 -left-32 h-[32rem] w-[32rem] rounded-full bg-hotrod/25 blur-[120px] animate-float-slow"></div>
+        <div class="parallax-2 absolute top-1/3 -right-40 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-[120px] animate-float"></div>
+        <div class="parallax-3 absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-arc/10 blur-[100px] animate-float-slow"></div>
+        <div class="hud-scanline absolute inset-x-0 top-0 h-40 animate-scan"></div>
+    </div>
+
+    {# ---------- Navigation ---------- #}
+    {% with current=request.resolver_match.url_name %}
+    <header class="sticky top-0 z-50 px-4 pt-4 sm:px-6">
+        <nav class="glass mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3" aria-label="Main navigation">
+            <a href="{% url 'home' %}" class="group flex items-center gap-3">
+                <span class="relative grid h-9 w-9 place-items-center">
+                    <span class="arc-ring absolute inset-0 animate-spin-slow"></span>
+                    <span class="arc-core h-5 w-5 rounded-full animate-pulse-glow"></span>
+                </span>
+                <span class="font-display text-sm font-bold tracking-[0.3em] text-white transition group-hover:text-gold">
+                    STARK<span class="text-hotrod">/</span>HUD
+                </span>
+            </a>
+
+            <div class="hidden items-center gap-8 md:flex">
+                <a href="{% url 'home' %}" class="nav-link" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a>
+                <a href="{% url 'all_suits' %}" class="nav-link" {% if current == 'all_suits' %}aria-current="page"{% endif %}>Armory</a>
+                <a href="{% url 'about' %}" class="nav-link" {% if current == 'about' %}aria-current="page"{% endif %}>About</a>
+                <a href="{% url 'contact' %}" class="nav-link" {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+            </div>
+
+            <div class="hidden items-center gap-2 md:flex">
+                <span class="h-2 w-2 rounded-full bg-arc shadow-[0_0_10px_#6ee7ff] animate-pulse"></span>
+                <span class="hud-label !text-[0.6rem]">Systems online</span>
+            </div>
+
+            <button type="button" id="nav-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-arc transition hover:border-arc/50 hover:bg-arc/10 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="glass mx-auto mt-2 hidden max-w-7xl flex-col gap-1 rounded-2xl p-3 md:hidden">
+            <a href="{% url 'home' %}" class="nav-link rounded-lg px-3 py-3 hover:bg-white/5" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a>
+            <a href="{% url 'all_suits' %}" class="nav-link rounded-lg px-3 py-3 hover:bg-white/5" {% if current == 'all_suits' %}aria-current="page"{% endif %}>Armory</a>
+            <a href="{% url 'about' %}" class="nav-link rounded-lg px-3 py-3 hover:bg-white/5" {% if current == 'about' %}aria-current="page"{% endif %}>About</a>
+            <a href="{% url 'contact' %}" class="nav-link rounded-lg px-3 py-3 hover:bg-white/5" {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        </div>
+    </header>
+    {% endwith %}
+
+    {# ---------- Page content ---------- #}
+    <main class="relative">
+        {% block content %}{% endblock %}
+    </main>
+
+    {# ---------- Footer ---------- #}
+    <footer class="relative mt-24 px-4 pb-10 sm:px-6">
+        <div class="hud-divider mx-auto mb-8 max-w-7xl"></div>
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <p class="font-display text-xs tracking-[0.3em] text-slate-500">STARK<span class="text-hotrod">/</span>HUD &middot; {% now "Y" %}</p>
+            <p class="hud-label !text-slate-500">J.A.R.V.I.S. interface v4.2 <span class="text-arc animate-blink">_</span></p>
+        </div>
+    </footer>
+
+    {# ---------- Lightweight interactions ---------- #}
+    <script>
+    (function () {
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        // Mobile menu
+        var toggle = document.getElementById('nav-toggle');
+        var menu = document.getElementById('mobile-menu');
+        if (toggle && menu) {
+            toggle.addEventListener('click', function () {
+                var open = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!open));
+                menu.classList.toggle('hidden', open);
+                menu.classList.toggle('flex', !open);
+            });
+        }
+
+        // Scroll reveal
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !reduceMotion) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(function (el) { io.observe(el); });
+        } else {
+            reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+
+        if (reduceMotion || !finePointer) return;
+
+        // Mouse parallax (one rAF-throttled listener, exposed as CSS vars)
+        var root = document.documentElement, ticking = false, px = 0, py = 0;
+        window.addEventListener('pointermove', function (e) {
+            px = (e.clientX / window.innerWidth - 0.5) * 2;
+            py = (e.clientY / window.innerHeight - 0.5) * 2;
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(function () {
+                    root.style.setProperty('--px', px.toFixed(3));
+                    root.style.setProperty('--py', py.toFixed(3));
+                    ticking = false;
+                });
+            }
+        }, { passive: true });
+
+        // 3D tilt cards
+        document.querySelectorAll('.tilt').forEach(function (card) {
+            var max = parseFloat(card.dataset.tiltMax || '8');
+            card.addEventListener('pointermove', function (e) {
+                var r = card.getBoundingClientRect();
+                var x = (e.clientX - r.left) / r.width;
+                var y = (e.clientY - r.top) / r.height;
+                card.classList.add('is-tilting');
+                card.style.setProperty('--ry', ((x - 0.5) * max * 2).toFixed(2) + 'deg');
+                card.style.setProperty('--rx', ((0.5 - y) * max * 2).toFixed(2) + 'deg');
+                card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+                card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            });
+            card.addEventListener('pointerleave', function () {
+                card.classList.remove('is-tilting');
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+            });
+        });
+    })();
+    </script>
 </body>
 </html>

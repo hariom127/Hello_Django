@@ -3,6 +3,136 @@
 {% block title %} Home Page {% endblock %}
 
 {% block content %}
-    <h1>Welcome to our website</h1>
-    <p class="bg-red-500 text-white p-4">This is the home page of our Django application.</p>
+    {# ---------- Hero ---------- #}
+    <section class="relative mx-auto grid max-w-7xl items-center gap-16 px-4 pt-16 pb-24 sm:px-6 lg:grid-cols-2 lg:pt-24">
+        <div class="reveal">
+            <p class="hud-label mb-6 flex items-center gap-3">
+                <span class="h-px w-10 bg-gradient-to-r from-transparent to-arc"></span>
+                Welcome to our website
+            </p>
+            <h1 class="font-display text-4xl leading-[1.05] font-black tracking-tight sm:text-6xl xl:text-7xl">
+                <span class="text-metal block">Genius.</span>
+                <span class="text-metal block">Engineered.</span>
+                <span class="text-stark block">Armored.</span>
+            </h1>
+            <p class="mt-8 max-w-xl text-lg leading-relaxed text-slate-400">
+                This is the home page of our Django application, reimagined as a next-generation
+                heads-up display. Explore the armory, study every Mark, and get to know the people behind the suit.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-4">
+                <a href="{% url 'all_suits' %}" class="btn-stark">
+                    Enter the armory
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="{% url 'about' %}" class="btn-ghost-hud">Learn more</a>
+            </div>
+
+            <dl class="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-white/5 pt-8">
+                <div>
+                    <dt class="hud-label !text-slate-500 !text-[0.6rem]">Power</dt>
+                    <dd class="font-display mt-2 text-2xl font-bold text-white">3 GJ<span class="text-arc">/s</span></dd>
+                </div>
+                <div>
+                    <dt class="hud-label !text-slate-500 !text-[0.6rem]">Marks</dt>
+                    <dd class="font-display mt-2 text-2xl font-bold text-white">I&ndash;X</dd>
+                </div>
+                <div>
+                    <dt class="hud-label !text-slate-500 !text-[0.6rem]">Status</dt>
+                    <dd class="font-display mt-2 text-2xl font-bold text-gold">Ready</dd>
+                </div>
+            </dl>
+        </div>
+
+        {# Arc reactor centrepiece #}
+        <div class="reveal relative mx-auto aspect-square w-full max-w-md" style="--delay:150ms" aria-hidden="true">
+            <div class="parallax-1 absolute inset-0 animate-float">
+                <div class="absolute inset-0 rounded-full bg-arc/10 blur-3xl"></div>
+                <div class="arc-ring-dashed absolute inset-0 animate-spin-reverse"></div>
+                <div class="arc-ring absolute inset-[8%] animate-spin-slow"></div>
+                <div class="arc-segments absolute inset-[14%] animate-spin-slow"></div>
+                <div class="absolute inset-[30%] rounded-full border border-gold/40 bg-gunmetal/80 shadow-[inset_0_0_40px_rgba(0,0,0,.9)]"></div>
+                <div class="arc-core absolute inset-[34%] rounded-full animate-pulse-glow"></div>
+            </div>
+
+            {# Floating HUD readouts #}
+            <div class="parallax-3 absolute -top-2 -left-2 sm:-left-10">
+                <div class="glass hud-frame animate-float-slow rounded-lg px-4 py-3">
+                    <p class="hud-label !text-[0.55rem]">Core temp</p>
+                    <p class="font-display text-lg font-bold text-white">3,200&deg;K</p>
+                </div>
+            </div>
+            <div class="parallax-2 absolute -right-2 bottom-6 sm:-right-8">
+                <div class="glass hud-frame animate-float rounded-lg px-4 py-3">
+                    <p class="hud-label !text-[0.55rem] !text-gold">Repulsors</p>
+                    <div class="mt-2 flex items-end gap-1">
+                        <span class="h-3 w-1.5 rounded-sm bg-arc"></span>
+                        <span class="h-5 w-1.5 rounded-sm bg-arc"></span>
+                        <span class="h-4 w-1.5 rounded-sm bg-arc"></span>
+                        <span class="h-6 w-1.5 rounded-sm bg-arc"></span>
+                        <span class="h-7 w-1.5 rounded-sm bg-gold"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ---------- Feature cards ---------- #}
+    <section class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="reveal mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+                <p class="hud-label mb-3">// Core systems</p>
+                <h2 class="font-display text-metal text-3xl font-bold sm:text-4xl">Built for the extraordinary</h2>
+            </div>
+            <a href="{% url 'all_suits' %}" class="nav-link">View all suits &rarr;</a>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+            <article class="reveal" style="--delay:0ms">
+                <div class="tilt glass hud-frame relative h-full overflow-hidden rounded-2xl p-8">
+                    <div class="tilt-glare pointer-events-none absolute inset-0"></div>
+                    <div class="tilt-pop mb-6 grid h-12 w-12 place-items-center rounded-xl bg-hotrod/15 text-hotrod ring-1 ring-hotrod/40">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg>
+                    </div>
+                    <h3 class="font-display mb-3 text-lg font-bold text-white">Adaptive armor</h3>
+                    <p class="leading-relaxed text-slate-400">Layered alloy plating that reconfigures under stress, built to take a hit and keep flying.</p>
+                </div>
+            </article>
+            <article class="reveal" style="--delay:120ms">
+                <div class="tilt glass hud-frame relative h-full overflow-hidden rounded-2xl p-8">
+                    <div class="tilt-glare pointer-events-none absolute inset-0"></div>
+                    <div class="tilt-pop mb-6 grid h-12 w-12 place-items-center rounded-xl bg-arc/10 text-arc ring-1 ring-arc/40">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+                    </div>
+                    <h3 class="font-display mb-3 text-lg font-bold text-white">Arc power</h3>
+                    <p class="leading-relaxed text-slate-400">A palm-sized reactor that delivers clean, sustained energy to every system on board.</p>
+                </div>
+            </article>
+            <article class="reveal" style="--delay:240ms">
+                <div class="tilt glass hud-frame relative h-full overflow-hidden rounded-2xl p-8">
+                    <div class="tilt-glare pointer-events-none absolute inset-0"></div>
+                    <div class="tilt-pop mb-6 grid h-12 w-12 place-items-center rounded-xl bg-gold/10 text-gold ring-1 ring-gold/40">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v10H4zM8 19h8M12 15v4"/><path stroke-linecap="round" d="M7 9l2 2-2 2M11 13h4"/></svg>
+                    </div>
+                    <h3 class="font-display mb-3 text-lg font-bold text-white">AI co-pilot</h3>
+                    <p class="leading-relaxed text-slate-400">An onboard assistant that runs diagnostics and targeting and keeps the pilot informed in real time.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    {# ---------- CTA banner ---------- #}
+    <section class="reveal mx-auto mt-24 max-w-7xl px-4 sm:px-6">
+        <div class="glass hud-frame relative overflow-hidden rounded-3xl px-8 py-14 text-center sm:px-16">
+            <div class="absolute inset-0 bg-gradient-to-r from-hotrod/20 via-transparent to-gold/15"></div>
+            <div class="relative">
+                <p class="hud-label mb-4">// Incoming transmission</p>
+                <h2 class="font-display text-metal text-2xl font-bold sm:text-4xl">Ready to suit up?</h2>
+                <p class="mx-auto mt-4 max-w-xl text-slate-400">Browse every Mark in the collection or open a secure channel with the team.</p>
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <a href="{% url 'all_suits' %}" class="btn-stark">Browse suits</a>
+                    <a href="{% url 'contact' %}" class="btn-ghost-hud">Contact us</a>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}
