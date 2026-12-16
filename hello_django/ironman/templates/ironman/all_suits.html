@@ -3,6 +3,87 @@
 {% block title %} All Suits {% endblock %}
 
 {% block content %}
-    <h1>All Suits</h1>
-    <p>Here are all the Ironman suits available!</p>
+    <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:pt-20">
+        {# ---------- Header ---------- #}
+        <header class="reveal mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="hud-label mb-4 flex items-center gap-3">
+                    <span class="h-px w-10 bg-gradient-to-r from-transparent to-arc"></span>
+                    Hall of armor
+                </p>
+                <h1 class="font-display text-metal text-4xl font-black sm:text-6xl">All Suits</h1>
+                <p class="mt-4 max-w-xl text-lg text-slate-400">Here are all the Ironman suits available!</p>
+            </div>
+            <div class="glass hud-frame flex items-center gap-4 rounded-xl px-5 py-4">
+                <span class="relative grid h-10 w-10 place-items-center">
+                    <span class="arc-ring absolute inset-0 animate-spin-slow"></span>
+                    <span class="arc-core h-5 w-5 rounded-full animate-pulse-glow"></span>
+                </span>
+                <div>
+                    <p class="hud-label !text-[0.6rem] !text-slate-500">Units catalogued</p>
+                    <p class="font-display text-2xl font-bold text-white">{{ suits|length|stringformat:"02d" }}</p>
+                </div>
+            </div>
+        </header>
+
+        {# ---------- Suit grid ---------- #}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {% for suit in suits %}
+                <article class="reveal" style="--delay:{% cycle '0' '120' '240' %}ms">
+                    <div class="tilt glass group relative flex h-full flex-col overflow-hidden rounded-2xl" data-tilt-max="6">
+                        <div class="tilt-glare pointer-events-none absolute inset-0 z-20"></div>
+
+                        {# Image / visual #}
+                        <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-steel to-void">
+                            {% if suit.image %}
+                                <img src="{{ suit.image.url }}" alt="{{ suit.name }}" loading="lazy"
+                                     class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110">
+                            {% else %}
+                                <div class="grid h-full place-items-center">
+                                    <span class="relative grid h-24 w-24 place-items-center">
+                                        <span class="arc-ring-dashed absolute inset-0 animate-spin-reverse"></span>
+                                        <span class="arc-core h-10 w-10 rounded-full animate-pulse-glow"></span>
+                                    </span>
+                                </div>
+                            {% endif %}
+                            <div class="absolute inset-0 bg-gradient-to-t from-gunmetal via-gunmetal/20 to-transparent"></div>
+                            <div class="hud-grid absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+
+                            <span class="absolute top-4 left-4 rounded-md border border-gold/40 bg-void/70 px-3 py-1 font-display text-[0.65rem] font-bold tracking-[0.2em] text-gold backdrop-blur">
+                                {{ suit.get_type_display|default:"Prototype" }}
+                            </span>
+                            <span class="absolute top-4 right-4 font-display text-[0.65rem] tracking-[0.2em] text-arc/80">
+                                #{{ forloop.counter|stringformat:"03d" }}
+                            </span>
+                        </div>
+
+                        {# Body #}
+                        <div class="tilt-pop relative flex flex-1 flex-col p-6">
+                            <h2 class="font-display text-xl font-bold text-white transition group-hover:text-gold">{{ suit.name }}</h2>
+                            <p class="mt-3 flex-1 leading-relaxed text-slate-400">{{ suit.description }}</p>
+                            <div class="mt-6 flex items-center justify-between border-t border-white/5 pt-4">
+                                <span class="hud-label !text-[0.6rem] !text-slate-500">Logged {{ suit.created_at|date:"M d, Y" }}</span>
+                                <span class="flex items-center gap-2">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-arc shadow-[0_0_8px_#6ee7ff]"></span>
+                                    <span class="hud-label !text-[0.6rem]">Online</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-hotrod via-gold to-arc transition duration-500 group-hover:scale-x-100"></div>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="reveal glass hud-frame col-span-full rounded-2xl px-8 py-20 text-center">
+                    <span class="relative mx-auto mb-8 grid h-20 w-20 place-items-center">
+                        <span class="arc-ring-dashed absolute inset-0 animate-spin-reverse"></span>
+                        <span class="arc-core h-8 w-8 rounded-full animate-pulse-glow"></span>
+                    </span>
+                    <p class="hud-label mb-3">// No armor detected</p>
+                    <h2 class="font-display text-metal text-2xl font-bold">The armory is empty</h2>
+                    <p class="mx-auto mt-3 max-w-md text-slate-400">No suits have been catalogued yet. Add one from the Django admin and it will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
 {% endblock %}
