@@ -1,11 +1,8 @@
-{% load static %}
-<html>
-    <head>
-        <title>My Django App</title>
-        <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
-    </head>
-    <body>
-        <h1>Welcome to My Django App</h1>
-        <p>This is a simple Django app.</p>
-    </body>
-</html>
+{% extends "layout.html" %}
+
+{% block title %} Home Page {% endblock %}
+
+{% block content %}
+    <h1>Welcome to our website</h1>
+    <p class="bg-red-500 text-white p-4">This is the home page of our Django application.</p>
+{% endblock %}
