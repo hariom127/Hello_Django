@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %} Suit Details {% endblock %}
+
+{% block content %}
+    <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:pt-20">
+        {# ---------- Header ---------- #}
+        <header class="reveal mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="hud-label mb-4 flex items-center gap-3">
+                    <span class="h-px w-10 bg-gradient-to-r from-transparent to-arc"></span>
+                    Hall of armor
+                </p>
+                <h1 class="font-display text-metal text-4xl font-black sm:text-6xl">Suit Details</h1>
+                <p class="mt-4 max-w-xl text-lg text-slate-400">Here are the details for the selected Ironman suit!</p>
+            </div>
+            <div class="glass hud-frame flex items-center gap-4 rounded-xl px-5 py-4">
+                <span class="relative grid h-10 w-10 place-items-center">
+                    <span class="arc-ring absolute inset-0 animate-spin-slow"></span>
+                    <span class="arc-core h-5 w-5 rounded-full animate-pulse-glow"></span>
+                </span>
+                <div>
+                    <p class="hud-label !text-[0.6rem] !text-slate-500">Units catalogued</p>
+                    <p class="font-display text-2xl font-bold text-white">{{ suit.colour }}</p>
+                </div>
+            </div>
+        </header>
+        Suit <details><summary>{{ suit.name }}</summary><p>{{ suit.description }}</p></details>
+
+ 
+    </section>
+{% endblock %}

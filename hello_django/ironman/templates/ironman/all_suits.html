@@ -60,7 +60,7 @@
                         {# Body #}
                         <div class="tilt-pop relative flex flex-1 flex-col p-6">
                             <h2 class="font-display text-xl font-bold text-white transition group-hover:text-gold">{{ suit.name }}</h2>
-                            <p class="mt-3 flex-1 leading-relaxed text-slate-400">{{ suit.description }}</p>
+                            <p class="mt-3 flex-1 leading-relaxed text-slate-400">{{ suit.description|truncatechars:100 }}</p>
                             <div class="mt-6 flex items-center justify-between border-t border-white/5 pt-4">
                                 <span class="hud-label !text-[0.6rem] !text-slate-500">Logged {{ suit.created_at|date:"M d, Y" }}</span>
                                 <span class="flex items-center gap-2">
@@ -71,6 +71,11 @@
                         </div>
 
                         <div class="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-hotrod via-gold to-arc transition duration-500 group-hover:scale-x-100"></div>
+                        <a href="{% url 'suit_details' suit.id %}">
+                            <button class="glass hud-frame flex items-center gap-2 rounded-xl px-4 py-2 font-display text-[0.65rem] font-bold tracking-[0.2em] text-gold transition hover:bg-gold hover:text-void">
+                                Suit Details
+                            </button>
+                        </a>
                     </div>
                 </article>
             {% empty %}
